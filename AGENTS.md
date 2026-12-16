@@ -18,7 +18,7 @@ CI runs the same three on every pull request.
 ```
 packages/vocabulary/            the words as typed data. No React, so other tools can import it.
   src/types/term.ts             the Term type
-  src/categories/categories.ts  the four groups
+  src/categories/categories.ts  the groups
   src/terms/<group>/<slug>.ts   one file per word
   src/terms/index.ts            the list of all words (a test checks it matches the files)
   src/queries/terms.ts          sorted list, getTerm, getNeighbors, getRelated

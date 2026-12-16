@@ -6,6 +6,10 @@ const icons: Record<Term['category'], IconName> = {
   Interface: 'layout',
   Responsiveness: 'zap',
   Systems: 'network',
+  Performance: 'gauge',
+  Testing: 'flask',
+  'Code design': 'braces',
+  Shipping: 'rocket',
 };
 
 export function CategoryIcon({ category, size }: { category: Term['category']; size?: number }) {

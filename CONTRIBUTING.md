@@ -30,7 +30,8 @@ npm test
 
 Create `packages/vocabulary/src/terms/<group>/<slug>.ts`.
 
-- `<group>` is one of `game-feel`, `interface`, `responsiveness`, `systems`.
+- `<group>` is one of `game-feel`, `interface`, `responsiveness`, `systems`, `performance`, `testing`,
+  `code-design`, `shipping`.
 - `<slug>` is the word in lowercase with dashes, for example `coyote-time`.
 
 Copy an existing file, for example `terms/game-feel/hitstop.ts`, and change the fields:

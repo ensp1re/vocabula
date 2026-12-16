@@ -1,0 +1,94 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.head { display: flex; align-items: center; justify-content: space-between; height: 18px; }
+.title { font-size: 13px; font-weight: 700; }
+.badge {
+  min-width: 52px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.merged { color: var(--accent); border-color: var(--accent); }
+
+.checks { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.check { display: flex; align-items: center; gap: 6px; height: 18px; font-size: 11px; }
+.mark { flex: none; transition: color 0.2s; }
+.spin { transform-origin: 12px 12px; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.name { flex: 1; }
+.result { min-width: 48px; text-align: right; font-size: 10px; font-weight: 600; transition: color 0.2s; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.btnWrap { position: relative; flex: none; }
+.merge {
+  width: 64px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s, transform 0.12s;
+}
+.merge:disabled { background: var(--line); color: var(--muted); }
+.press { transform: scale(0.94); }
+.msg { flex: 1; font-size: 11px; font-weight: 600; line-height: 13px; transition: color 0.2s; }
+
+.main { height: 16px; font-size: 11px; line-height: 16px; font-weight: 600; opacity: 0; transition: opacity 0.2s, color 0.2s; }
+.main .mono { font-size: 11px; }
+.show { opacity: 1; }
+
+.cursor {
+  position: absolute;
+  left: 38px;
+  top: 14px;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-24px, 44px);
+  transition: transform 0.6s ease-out, opacity 0.2s, scale 0.1s;
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.cursor[data-in='true'] { opacity: 1; transform: translate(0, 0); }
+.cursor[data-press='true'] { scale: 0.8; }

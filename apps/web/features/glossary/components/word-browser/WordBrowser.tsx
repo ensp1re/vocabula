@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { categories, type Term } from '@word-for-it/vocabulary';
+import { categories, terms as allTerms, type Term } from '@word-for-it/vocabulary';
 import { matchTerms } from '@/shared/utils/search/match-terms';
 import { Icon } from '@/shared/components/icons/Icon';
 import { CategoryIcon } from '@/shared/components/category-icon/CategoryIcon';
@@ -45,17 +45,7 @@ export function WordBrowser({ terms }: { terms: Term[] }) {
             autoComplete="off"
           />
         </label>
-        <div className={s.tabs} role="group" aria-label="Category">
-          <button type="button" aria-pressed={!category} onClick={() => setCategory('')}>
-            All <span className={s.count}>{terms.length}</span>
-          </button>
-          {categories.map((c) => (
-            <button key={c.slug} type="button" aria-pressed={category === c.slug} onClick={() => setCategory(c.slug)}>
-              <CategoryIcon category={c.name} size={14} />
-              {c.name} <span className={s.count}>{terms.filter((t) => t.category === c.name).length}</span>
-            </button>
-          ))}
-        </div>
+        <CategoryTabs value={category} onSelect={setCategory} />
       </div>
 
       <p className="sr-only" aria-live="polite">
@@ -79,5 +69,22 @@ export function WordBrowser({ terms }: { terms: Term[] }) {
         </div>
       )}
     </section>
+  );
+}
+
+/** The skeleton renders this too, so the loading toolbar has the same size as the real one. */
+export function CategoryTabs({ value, onSelect }: { value: string; onSelect?: (slug: string) => void }) {
+  return (
+    <div className={s.tabs} role="group" aria-label="Category">
+      <button type="button" aria-pressed={!value} onClick={() => onSelect?.('')}>
+        All <span className={s.count}>{allTerms.length}</span>
+      </button>
+      {categories.map((c) => (
+        <button key={c.slug} type="button" aria-pressed={value === c.slug} onClick={() => onSelect?.(c.slug)}>
+          <CategoryIcon category={c.name} size={14} />
+          {c.name} <span className={s.count}>{allTerms.filter((t) => t.category === c.name).length}</span>
+        </button>
+      ))}
+    </div>
   );
 }
