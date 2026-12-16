@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test 'shared/**/*.test.ts' 'features/**/*.test.ts'"
+    "test": "node --test 'shared/**/*.test.ts' 'features/**/*.test.ts'",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@word-for-it/vocabulary": "*",
