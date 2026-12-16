@@ -3,6 +3,7 @@ import { Skeleton } from '@/shared/components/ui/skeleton/Skeleton';
 import stage from '@/features/demos/components/demo-stage/demo-stage.module.css';
 import card from '@/features/demos/components/demo-card/demo-card.module.css';
 import { GlossaryIntro } from '../intro/GlossaryIntro';
+import { CategoryTabs } from '../word-browser/WordBrowser';
 import list from '../word-browser/word-browser.module.css';
 
 /** Same blocks and sizes as the home page, built from its own style modules. */
@@ -13,10 +14,8 @@ export function GlossarySkeleton() {
       <GlossaryIntro count={terms.length} />
       <div className={list.toolbar}>
         <Skeleton className={list.search} height={42} radius={6} />
-        <div className={list.tabs}>
-          {[64, 120, 112, 150, 104].map((w) => (
-            <Skeleton key={w} width={w} height={36} radius={6} />
-          ))}
+        <div inert>
+          <CategoryTabs value="" />
         </div>
       </div>
       <ul className={list.grid}>

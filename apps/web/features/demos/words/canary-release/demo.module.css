@@ -1,0 +1,63 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.mono { font-family: var(--font-mono); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.legend { display: flex; gap: 12px; height: 14px; font-size: 11px; line-height: 14px; color: var(--muted); }
+.key { display: flex; align-items: center; gap: 5px; }
+
+.dot {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: background 0.2s, opacity 0.2s;
+}
+.v1 { background: var(--muted); opacity: 0.45; }
+.v2 { background: var(--accent); }
+.err { background: var(--bad); }
+
+.body { display: flex; gap: 14px; align-items: center; }
+.grid {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(10, 9px);
+  gap: 3px;
+}
+
+.panel { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.small { font-size: 10px; line-height: 12px; color: var(--muted); }
+.small .mono { font-size: 10px; }
+.value {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.label { height: 30px; font-size: 12px; font-weight: 600; line-height: 15px; }
+.label .mono { font-size: 11px; }

@@ -3,6 +3,10 @@ export const categories = [
   { name: 'Interface', slug: 'interface', summary: 'How screens show options and help people find things.' },
   { name: 'Responsiveness', slug: 'responsiveness', summary: 'How an app feels fast and keeps working when things go wrong.' },
   { name: 'Systems', slug: 'systems', summary: 'Rules that keep software correct when many things happen at once.' },
+  { name: 'Performance', slug: 'performance', summary: 'How fast an app starts and answers, and how to make it faster.' },
+  { name: 'Testing', slug: 'testing', summary: 'Ways to check that code works and keeps working.' },
+  { name: 'Code design', slug: 'code-design', summary: 'How to shape code so whole kinds of bugs cannot happen.' },
+  { name: 'Shipping', slug: 'shipping', summary: 'How to release changes safely and undo them fast.' },
 ] as const;
 
 export type Category = (typeof categories)[number]['name'];
