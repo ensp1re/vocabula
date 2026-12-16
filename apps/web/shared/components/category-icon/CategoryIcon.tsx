@@ -4,6 +4,8 @@ import { Icon, type IconName } from '../icons/Icon';
 const icons: Record<Term['category'], IconName> = {
   'Game feel': 'gamepad',
   Interface: 'layout',
+  'Visual design': 'palette',
+  Motion: 'spline',
   Responsiveness: 'zap',
   Systems: 'network',
   Performance: 'gauge',

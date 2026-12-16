@@ -1,0 +1,42 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* Only the sizes change between Before and After. Weight and color stay the same. */
+.row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; line-height: 1.25; white-space: nowrap; }
+.h { font-weight: 700; }
+.sub { font-weight: 600; }
+.body { color: var(--ink-2); }
+.cap { color: var(--muted); }
+
+.size {
+  color: var(--muted);
+  font: 600 10px/1 var(--font-mono);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.size[data-show='true'] { opacity: 1; }
+
+.readout { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }

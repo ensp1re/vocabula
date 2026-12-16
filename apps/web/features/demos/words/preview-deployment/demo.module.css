@@ -1,0 +1,78 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); font-size: 10px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.head { display: flex; align-items: center; justify-content: space-between; height: 18px; }
+.title { font-size: 12px; font-weight: 700; }
+.badge {
+  min-width: 48px;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+.merged { color: var(--accent); border-color: var(--accent); }
+.row { display: flex; align-items: center; justify-content: space-between; height: 15px; font-size: 10px; color: var(--muted); }
+.value { color: var(--ink); }
+.link { color: var(--accent); }
+.none { color: var(--muted); }
+
+.frame {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: opacity 0.2s;
+}
+.frame[data-dim='true'] { opacity: 0.45; }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 20px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+}
+.tag { font-size: 10px; line-height: 12px; color: var(--muted); }
+
+.page { position: relative; height: 44px; }
+.ok, .err { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s; }
+.ok[data-show='true'], .err[data-show='true'] { opacity: 1; }
+.ok { padding: 8px 10px; }
+.ok i { position: absolute; display: block; border-radius: 2px; background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.title2 { left: 10px; top: 8px; width: 80px; height: 6px; }
+.line { left: 10px; top: 20px; width: 120px; height: 4px; }
+.line2 { left: 10px; top: 28px; width: 90px; height: 4px; }
+.ok .btn { right: 10px; bottom: 8px; width: 36px; height: 14px; border-radius: 4px; background: var(--accent); }
+.err { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 600; color: var(--bad); }
+
+.label { height: 16px; font-size: 12px; font-weight: 600; line-height: 16px; transition: color 0.2s; }

@@ -1,0 +1,66 @@
+/* A dark scene in both site themes: the scheme on the root fixes the token values. */
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.page { position: relative; height: 140px; }
+
+.card {
+  height: 100%;
+  padding: 10px;
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  border-radius: 10px;
+}
+.head { display: flex; align-items: center; justify-content: space-between; height: 22px; }
+.title { font-size: 12px; font-weight: 700; }
+.dots {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--muted);
+  transition: background-color 0.2s;
+}
+.active { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.bars { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.bar { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+
+.menu {
+  position: absolute;
+  top: 36px;
+  right: 22px;
+  width: 112px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  font-size: 11px;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s, transform 0.2s var(--ease-out);
+}
+.menu li { height: 24px; padding: 0 8px; line-height: 24px; border-radius: 5px; }
+.open { opacity: 1; transform: none; }
+.danger { color: var(--bad); }
+
+/* Before: same surface as the card, so only the shadow could set it apart. */
+.same { background: color-mix(in srgb, var(--ink) 5%, var(--bg)); }
+/* After: one step lighter than the card. */
+.high { background: color-mix(in srgb, var(--ink) 13%, var(--bg)); }
+
+.note { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; opacity: 0; transition: opacity 0.25s; }
+.show { opacity: 1; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

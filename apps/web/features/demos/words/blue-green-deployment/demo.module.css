@@ -1,0 +1,79 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.diagram { display: flex; align-items: center; }
+
+.users {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 56px;
+  height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--muted);
+}
+
+.link { flex: 1; min-width: 0; height: 88px; }
+.line {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke 0.2s, opacity 0.2s;
+}
+.line[data-state='on'] { stroke: var(--accent); stroke-width: 2; }
+.line[data-state='off'] { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.line[data-state='down'] { stroke: var(--bad); stroke-width: 2; stroke-dasharray: 3 3; }
+.line[data-state='none'] { opacity: 0; }
+
+.envs { flex: none; display: flex; flex-direction: column; gap: 8px; width: 104px; }
+.env {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.env[data-tone='live'] { border-color: var(--ink-2); }
+.env[data-tone='down'] { border-color: var(--bad); }
+.env[data-tone='off'] { border-style: dashed; opacity: 0.55; }
+
+.name { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; line-height: 14px; }
+.dot { display: block; width: 7px; height: 7px; border-radius: 50%; }
+.status { font-size: 10px; line-height: 12px; color: var(--muted); transition: color 0.2s; }
+.env[data-tone='live'] .status { color: var(--ink-2); font-weight: 600; }
+.env[data-tone='down'] .status { color: var(--bad); font-weight: 600; }
+
+.label {
+  height: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}

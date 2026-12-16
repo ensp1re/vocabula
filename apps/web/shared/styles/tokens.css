@@ -1,6 +1,9 @@
 /* One set of colors for both themes. light-dark() picks the value from color-scheme,
-   which the theme switch sets on <html> (data-theme), or the system setting when unset. */
-:root {
+   which the theme switch sets on <html> (data-theme), or the system setting when unset.
+   A variable keeps the value picked where it is declared, so a part of the page with its
+   own scheme (data-scheme, used by demos) declares the tokens again. */
+:root,
+[data-scheme] {
   color-scheme: light dark;
 
   --bg: light-dark(#f6f4ef, #121110);
@@ -34,3 +37,5 @@
 
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; }
+[data-scheme='light'] { color-scheme: light; }
+[data-scheme='dark'] { color-scheme: dark; }

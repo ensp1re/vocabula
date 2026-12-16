@@ -1,0 +1,88 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.card {
+  position: relative;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.body { display: flex; flex-direction: column; gap: 10px; }
+.hide { visibility: hidden; }
+
+.head { display: flex; align-items: center; gap: 8px; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.name { width: fit-content; font-size: 12px; font-weight: 600; line-height: 16px; }
+.handle { width: fit-content; font-size: 10px; line-height: 14px; color: var(--muted); }
+
+.bio { display: flex; flex-direction: column; gap: 2px; }
+.line { width: fit-content; font-size: 11px; line-height: 15px; }
+
+.stats { display: flex; gap: 6px; }
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.num { font-size: 12px; font-weight: 700; line-height: 14px; font-variant-numeric: tabular-nums; }
+.label { font-size: 10px; line-height: 12px; color: var(--muted); }
+
+/* gray block: same box, hidden text */
+.gray {
+  color: transparent;
+  background: var(--line);
+  border-radius: 4px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+.avatar.gray { border-radius: 50%; }
+@keyframes pulse { 50% { opacity: 0.5; } }
+
+.spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid var(--line);
+  border-top-color: var(--muted);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.caption {
+  height: 16px;
+  font: 600 11px/16px var(--font-sans);
+  text-align: center;
+  color: var(--muted);
+}
+.good { color: var(--good); }
+.bad { color: var(--bad); }

@@ -1,0 +1,51 @@
+/* A light page in both site themes, because shadows are hard to see on dark. */
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.stage { display: grid; place-items: center; height: 140px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 150px;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 12px;
+  transition: box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.lifted { transform: translateY(-4px); }
+
+.plan { font-size: 12px; font-weight: 700; }
+.price { font-size: 11px; color: var(--muted); }
+.btn { height: 22px; margin-top: 4px; border-radius: 6px; background: var(--accent); }
+
+.hard { box-shadow: 4px 6px 2px color-mix(in srgb, var(--ink) 55%, transparent); }
+.hard.lifted { box-shadow: 5px 9px 3px color-mix(in srgb, var(--ink) 55%, transparent); }
+
+.layered {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 4px 8px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 16px 32px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.layered.lifted {
+  box-shadow:
+    0 2px 3px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 8px 14px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 24px 40px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.note { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

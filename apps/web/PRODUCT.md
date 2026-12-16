@@ -49,7 +49,7 @@ Contributors add a word as a data file plus an optional demo, through a pull req
 
 ## Evidence on Hand
 
-- 26 words with demos in `apps/web` and `packages/vocabulary`.
+- 143 words with demos in `apps/web` and `packages/vocabulary`.
 - Source posts on X linked from each word's data. No testimonials, users, or usage numbers
   exist; do not invent them.
 

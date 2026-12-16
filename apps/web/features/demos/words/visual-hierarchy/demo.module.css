@@ -1,0 +1,59 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* One look for every line: this is the "no hierarchy" state. */
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15px;
+}
+.row, .btn {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.25s;
+}
+.row[data-gaze='true'], .btn[data-gaze='true'] { outline-color: var(--accent); }
+
+.btns { display: flex; gap: 6px; margin-top: 4px; }
+.btn {
+  flex: 1;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 12px/1 var(--font-sans);
+}
+
+/* The hierarchy: small and quiet details, a big total, one main button. */
+.ranked .row { font-size: 11px; font-weight: 400; color: var(--muted); }
+.ranked .total { margin-top: 3px; font-size: 22px; font-weight: 700; line-height: 28px; color: var(--ink); }
+.ranked .save { border-color: transparent; background: transparent; color: var(--muted); font-weight: 400; }
+.ranked .pay { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+.readout { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }

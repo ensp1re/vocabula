@@ -1,0 +1,71 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.muted { color: var(--muted); }
+
+.row { display: flex; align-items: center; gap: 4px; }
+.arrow { flex: none; color: var(--muted); }
+
+.card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  height: 76px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+.blockedCard, .brokenCard { border-color: var(--bad); }
+.label { font-size: 10px; font-weight: 700; color: var(--muted); }
+
+.field { position: relative; height: 16px; }
+.code {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 16px;
+  white-space: nowrap;
+  transition: opacity 0.25s, color 0.2s;
+}
+.over { position: absolute; inset: 0; }
+.hide { opacity: 0; }
+.out { height: 14px; font-size: 10px; font-weight: 600; line-height: 14px; white-space: nowrap; transition: color 0.2s; }
+
+.chips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chip {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s;
+}
+.chip[data-kind='pass'] { border-color: var(--good); }
+.chip[data-kind='fail'] { border-color: var(--bad); }
+.dash { width: 8px; height: 2px; background: var(--muted); border-radius: 1px; }
+
+.verdict { height: 14px; text-align: center; font-size: 11px; font-weight: 600; line-height: 14px; opacity: 0; transition: opacity 0.3s; }
+.verdict[data-on='true'] { opacity: 1; }

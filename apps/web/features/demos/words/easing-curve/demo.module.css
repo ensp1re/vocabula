@@ -1,0 +1,71 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+.linear { --ease: linear; }
+.eased { --ease: var(--ease-out); }
+
+.row { display: flex; align-items: center; gap: 12px; }
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 120px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.page { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
+.page i, .panel i, .panel b { display: block; height: 6px; border-radius: 3px; background: var(--line); }
+.page i:nth-child(2) { width: 70%; }
+.page i:nth-child(3) { width: 45%; }
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  transform: translateX(100%);
+}
+.panel b { width: 60%; height: 8px; background: var(--accent); }
+.panel i:last-child { width: 70%; }
+.panel.open { transform: none; transition: transform 400ms var(--ease); }
+
+.graph { position: relative; width: 64px; height: 64px; flex: none; }
+.graph svg { display: block; }
+.dotX {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.dotX.open { transform: translateX(56px); transition: transform 400ms linear; }
+.dotY {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(56px);
+}
+.open .dotY { transform: none; transition: transform 400ms var(--ease); }
+
+.cap { font-size: 11px; font-weight: 600; text-align: center; height: 14px; line-height: 14px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

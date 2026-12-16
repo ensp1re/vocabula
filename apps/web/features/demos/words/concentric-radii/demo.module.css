@@ -1,0 +1,60 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* The card color is the gap. It turns to a tint so the gap shape is easy to see. */
+.card {
+  height: 112px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: background-color 0.3s;
+}
+.gap { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+
+.photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, var(--surface)), color-mix(in srgb, var(--mark) 70%, var(--surface)));
+}
+.sun {
+  position: absolute;
+  right: 22px;
+  top: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--mark);
+}
+.hill {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -60%;
+  height: 100%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--good) 70%, var(--ink));
+}
+
+.readout { display: flex; flex-direction: column; gap: 2px; opacity: 0; transition: opacity 0.25s; }
+.show { opacity: 1; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  height: 14px;
+  font: 500 11px/14px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.good { color: var(--good); }
+.bad { color: var(--bad); }

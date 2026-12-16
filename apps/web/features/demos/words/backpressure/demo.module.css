@@ -1,0 +1,63 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tag { font-weight: 600; white-space: nowrap; transition: opacity 0.2s; }
+.hide { opacity: 0; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+
+.body { display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.pipe { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.arrow { flex: none; color: var(--muted); }
+.box {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 54px;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 10px;
+  color: var(--muted);
+}
+.box b { font: 600 11px var(--font-mono); color: var(--ink); }
+.box b.good { color: var(--good); }
+.queue { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.cell { aspect-ratio: 1; max-height: 14px; border-radius: 2px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.15s; }
+.cell.on { background: var(--accent); box-shadow: none; }
+.cell.full { background: var(--bad); box-shadow: none; }
+
+.signal { display: flex; align-items: center; justify-content: center; gap: 4px; height: 14px; color: var(--good); font-weight: 600; transition: opacity 0.2s; }
+.mem { display: flex; align-items: center; gap: 8px; height: 14px; color: var(--muted); }
+.bar { flex: 1; height: 6px; border-radius: 3px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.barFill { display: block; height: 100%; background: var(--accent); transition: width 0.15s linear, background 0.2s; }
+.barFill.full { background: var(--bad); }

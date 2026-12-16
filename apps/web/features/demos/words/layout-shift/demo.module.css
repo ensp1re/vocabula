@@ -1,0 +1,68 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Fixed height with clipped content: a page is a window on a longer column. */
+.card {
+  position: relative;
+  height: 148px;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+/* content column: image slot 36 + gap 6, title 14, gap 6, follow 22, gap 4, text 13, gap 3, more 22 */
+.image {
+  height: 36px;
+  margin-bottom: 6px;
+  border-radius: 6px;
+  background: var(--line);
+  overflow: hidden;
+}
+.ready { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); }
+.image svg { display: block; }
+
+.title { height: 14px; margin-bottom: 6px; font-size: 13px; font-weight: 600; line-height: 14px; white-space: nowrap; }
+.text { height: 13px; margin: 4px 0 3px; font-size: 10px; line-height: 13px; color: var(--muted); white-space: nowrap; }
+
+.follow, .more {
+  display: block;
+  height: 22px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 11px/1 var(--font-sans);
+  transition: transform 0.12s;
+}
+.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.press { transform: scale(0.95); }
+
+/* tip of the cursor sits on the middle of "Read more" as first laid out (no image yet) */
+.cursor {
+  position: absolute;
+  left: 36px;
+  top: 83px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(50px, 30px);
+  transition: transform 0.45s ease-out, opacity 0.2s;
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.cursor[data-in='true'] { opacity: 1; transform: translate(0, 0); }
+
+.caption { height: 16px; font: 600 11px/16px var(--font-sans); text-align: center; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
