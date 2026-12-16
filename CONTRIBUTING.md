@@ -39,7 +39,7 @@ Copy an existing file, for example `terms/game-feel/hitstop.ts`, and change the 
 |---|---|
 | `definition` | One or two short sentences. What the word means, in plain words. |
 | `prompt.before` | The vague request a person types when they do not know the word. |
-| `prompt.after` | The same request with the word and the concrete details. |
+| `prompt.after` | The same request with the word and the concrete details. Use the exact word, so the site can mark it. |
 | `effect` | What the AI does differently when the prompt has the word. Start with "The AI". |
 | `source` | Optional. The public post where the word came from, with its real URL. |
 

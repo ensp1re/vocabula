@@ -33,6 +33,8 @@ for (const t of terms) {
       assert.ok(field.trim().length > 0);
     }
     assert.notEqual(t.prompt.before, t.prompt.after);
+    // The site marks the word inside the better prompt, so the prompt must use the exact word.
+    assert.ok(t.prompt.after.toLowerCase().includes(t.term.toLowerCase()), `prompt.after must contain "${t.term}"`);
     if (t.source) assert.match(t.source.url, /^https:\/\//);
   });
 }

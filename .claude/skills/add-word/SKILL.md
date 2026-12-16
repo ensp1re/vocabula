@@ -21,6 +21,7 @@ Copy the shape of `terms/game-feel/hitstop.ts`. The type is in `src/types/term.t
 - `definition`: one or two plain sentences, correct in the field's real meaning.
 - `prompt.before`: the vague request a person types without the word.
 - `prompt.after`: the same request with the word, plus the concrete details (numbers, names).
+  It must contain the exact word (a test checks this), because the site marks it.
 - `effect`: what the AI does differently. Start with "The AI".
 - `source`: only if the word came from a public post. Use the real URL. Never invent one.
 
