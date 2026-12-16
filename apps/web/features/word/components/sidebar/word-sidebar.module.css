@@ -29,7 +29,7 @@
 }
 .link:hover { color: var(--ink); border-left-color: var(--line-strong); }
 .link[aria-current='page'] {
-  border-left-color: var(--accent);
+  border-left-color: var(--brand);
   color: var(--ink);
   font-weight: 550;
 }

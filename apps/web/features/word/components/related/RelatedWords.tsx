@@ -1,6 +1,5 @@
-import Link from 'next/link';
 import { getRelated } from '@word-for-it/vocabulary';
-import { Icon } from '@/shared/components/icons/Icon';
+import { DemoCard } from '@/features/demos/components/demo-card/DemoCard';
 import s from './related-words.module.css';
 
 export function RelatedWords({ slug }: { slug: string }) {
@@ -10,13 +9,7 @@ export function RelatedWords({ slug }: { slug: string }) {
     <ul className={s.list}>
       {related.map((t) => (
         <li key={t.slug}>
-          <Link href={`/words/${t.slug}`} className={s.link}>
-            <span className={s.text}>
-              <span className={s.term}>{t.term}</span>
-              <span className={s.meaning}>{t.definition}</span>
-            </span>
-            <Icon name="chevronRight" size={16} className={s.chevron} />
-          </Link>
+          <DemoCard term={t} as="h3" />
         </li>
       ))}
     </ul>

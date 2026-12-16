@@ -1,0 +1,22 @@
+/* Demos rely on this box: position relative, 4:3, clipped. Do not change it. */
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface) radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 14px 14px;
+  transition: border-color 0.2s;
+}
+
+.skeleton {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+/* Play each demo once instead of looping for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-iteration-count: 1 !important; }
+}

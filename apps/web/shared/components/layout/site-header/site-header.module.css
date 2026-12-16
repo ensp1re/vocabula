@@ -19,22 +19,11 @@
 }
 
 .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 21px;
   font-weight: 600;
-  font-size: 15px;
+  letter-spacing: -0.015em;
   white-space: nowrap;
-}
-
-.logo {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--bg);
 }
 
 .nav {

@@ -11,13 +11,12 @@ export function OgCard({ title, text, label }: { title: string; text: string; la
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: 72,
-        background: '#ffffff',
-        color: '#0f1115',
+        background: '#f6f4ef',
+        color: '#1b1a17',
         fontFamily: 'sans-serif',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, fontWeight: 600 }}>
-        <div style={{ width: 48, height: 48, borderRadius: 12, background: '#0f1115', display: 'flex' }} />
         {site.name}
         {label && <span style={{ marginLeft: 16, color: '#5c6370', fontWeight: 400 }}>{label}</span>}
       </div>
@@ -25,7 +24,7 @@ export function OgCard({ title, text, label }: { title: string; text: string; la
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{title}</div>
         <div style={{ fontSize: 34, lineHeight: 1.4, color: '#363b45', maxWidth: 1000 }}>{text}</div>
       </div>
-      <div style={{ display: 'flex', height: 8, width: 160, borderRadius: 4, background: '#1a66d6' }} />
+      <div style={{ display: 'flex', height: 8, width: 160, borderRadius: 4, background: '#b5361c' }} />
     </div>
   );
 }

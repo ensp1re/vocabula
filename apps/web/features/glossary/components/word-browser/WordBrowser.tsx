@@ -1,15 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { categories, type Term } from '@word-for-it/vocabulary';
 import { matchTerms } from '@/shared/utils/search/match-terms';
-import { Highlight } from '@/shared/components/highlight/Highlight';
 import { Icon } from '@/shared/components/icons/Icon';
 import { CategoryIcon } from '@/shared/components/category-icon/CategoryIcon';
-import { Tag } from '@/shared/components/ui/tag/Tag';
 import { site } from '@/shared/config/site';
-import { groupByLetter } from '../../utils/group-by-letter';
+import { DemoCard } from '@/features/demos/components/demo-card/DemoCard';
 import s from './word-browser.module.css';
 
 export function WordBrowser({ terms }: { terms: Term[] }) {
@@ -33,7 +30,6 @@ export function WordBrowser({ terms }: { terms: Term[] }) {
 
   const inCategory = category ? terms.filter((t) => categories.find((c) => c.slug === category)?.name === t.category) : terms;
   const matches = matchTerms(inCategory, query);
-  const groups = groupByLetter(matches, (m) => m.term.term);
 
   return (
     <section aria-label="All words">
@@ -66,35 +62,14 @@ export function WordBrowser({ terms }: { terms: Term[] }) {
         {matches.length} {matches.length === 1 ? 'word' : 'words'} shown
       </p>
 
-      {groups.length ? (
-        <div className={s.groups}>
-          {groups.map(([letter, items]) => (
-            <section key={letter} className={s.group} aria-labelledby={`letter-${letter}`}>
-              <h2 id={`letter-${letter}`} className={s.letter}>{letter}</h2>
-              <ul className={s.rows}>
-                {items.map(({ term, range }) => (
-                  <li key={term.slug}>
-                    <Link href={`/words/${term.slug}`} className={s.row}>
-                      <span className={s.text}>
-                        <span className={s.term}>
-                          <Highlight text={term.term} range={range} />
-                        </span>
-                        <span className={s.meaning}>{term.definition}</span>
-                      </span>
-                      <span className={s.meta}>
-                        <Tag>
-                          <CategoryIcon category={term.category} size={13} />
-                          {term.category}
-                        </Tag>
-                        <Icon name="chevronRight" size={18} className={s.chevron} />
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
+      {matches.length ? (
+        <ul className={s.grid}>
+          {matches.map(({ term, range }) => (
+            <li key={term.slug}>
+              <DemoCard term={term} range={range} />
+            </li>
           ))}
-        </div>
+        </ul>
       ) : (
         <div className={s.empty}>
           <p>No word matches “{query}” yet.</p>

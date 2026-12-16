@@ -1,0 +1,8 @@
+/* Grid, so the line margins add up like real lines instead of collapsing. */
+.lines { display: grid; }
+
+/* Text wraps to more lines on phones; these extra lines keep the skeleton the same height. */
+.lines > .narrowOnly { display: none; }
+@media (max-width: 640px) {
+  .lines > .narrowOnly { display: block; }
+}

@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  padding-bottom: 24px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -46,7 +46,7 @@
   height: 36px;
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink-2);
   font-size: 14px;
@@ -61,47 +61,14 @@
 }
 .count { color: inherit; opacity: 0.6; font-size: 13px; }
 
-.groups { display: grid; }
-
-.group {
+.grid {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr);
-  border-bottom: 1px solid var(--line);
-}
-
-.letter {
-  padding-top: 18px;
-  color: var(--muted);
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.rows {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 48px 28px;
   margin: 0;
-  padding: 0;
+  padding: 36px 0 24px;
   list-style: none;
 }
-.rows li + li { border-top: 1px solid var(--line); }
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin: 0 -12px;
-  padding: 18px 12px;
-  border-radius: var(--radius);
-  transition: background-color 0.15s;
-}
-.row:hover { background: var(--bg-subtle); }
-
-.text { display: grid; gap: 4px; flex: 1; min-width: 0; }
-.term { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-.meaning { max-width: 68ch; color: var(--muted); font-size: 15px; line-height: 1.5; }
-
-.meta { display: flex; align-items: center; gap: 12px; flex: none; }
-.chevron { color: var(--muted); transition: transform 0.2s var(--ease-out), color 0.15s; }
-.row:hover .chevron { color: var(--ink); transform: translateX(2px); }
 
 .empty {
   display: grid;
@@ -114,14 +81,10 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--accent);
+  color: var(--brand);
   font-weight: 500;
 }
 
 @media (max-width: 640px) {
   .search { max-width: none; flex-basis: 100%; }
-  .group { grid-template-columns: 40px minmax(0, 1fr); }
-  .letter { font-size: 18px; }
-  .row { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .meta { width: 100%; justify-content: space-between; }
 }

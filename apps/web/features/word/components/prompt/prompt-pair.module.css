@@ -34,8 +34,8 @@
 .before { color: var(--muted); }
 
 .mark {
-  padding: 0 2px;
-  border-radius: 3px;
+  padding: 0 3px;
+  border-radius: 2px;
   background: var(--mark);
   color: var(--ink);
   font-weight: 600;

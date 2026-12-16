@@ -1,20 +1,19 @@
 .intro {
   display: grid;
-  gap: 16px;
-  padding: clamp(40px, 8vw, 88px) 0 clamp(28px, 4vw, 40px);
+  gap: 14px;
+  padding: clamp(32px, 6vw, 64px) 0 clamp(24px, 3vw, 32px);
 }
 
 .title {
-  max-width: 16ch;
-  font-size: clamp(36px, 6.2vw, 64px);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
-  font-weight: 650;
+  max-width: 14ch;
+  font-size: clamp(40px, 7vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 
 .lede {
-  max-width: 58ch;
+  max-width: 56ch;
   color: var(--ink-2);
-  font-size: clamp(16px, 2vw, 18px);
+  font-size: clamp(16px, 2vw, 19px);
   line-height: 1.55;
 }

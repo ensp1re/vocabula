@@ -8,7 +8,7 @@ description: Add or change a UI component in the Word for it web app (apps/web),
 ## 1. Look first
 
 Search `apps/web/shared/components/` and the feature's `components/` folder. If a component
-does most of the job (`Button`, `Tag`, `Kbd`, `Skeleton`, `CopyButton`, `Icon`), use it or
+does most of the job (`Button`, `Kbd`, `Skeleton`, `CopyButton`, `Icon`, `DemoStage`, `DemoCard`), use it or
 extend it. Do not make a second one.
 
 ## 2. Pick the folder
@@ -28,8 +28,11 @@ plain functions go in `utils/<name>.ts` with a `<name>.test.ts` next to them.
 - Server component by default. Add `'use client'` only for state, effects, or browser APIs.
 - Import with `@/...`. Words come from `@word-for-it/vocabulary`.
 - Style with a CSS module and the tokens in `shared/styles/tokens.css` (`--bg`, `--surface`,
-  `--ink`, `--ink-2`, `--muted`, `--line`, `--accent`, `--radius`, `--gutter`, and the rest).
+  `--ink`, `--ink-2`, `--muted`, `--line`, `--brand`, `--radius`, `--gutter`, and the rest).
+  `--brand` is the site's own color. `--accent` is the app blue that demos simulate.
   New colors go into `tokens.css` as `light-dark(light, dark)` pairs, never into the module.
+- Type: `--font-serif` (Newsreader) for words and headings, `--font-sans` (Atkinson
+  Hyperlegible Next) for everything else, `--font-mono` only for code.
 - Everything clickable has `cursor: pointer`, a hover state, and a visible `:focus-visible` ring.
 - Icon-only buttons have an `aria-label`. Form fields have a visible label or an `sr-only` one.
 - Motion uses `var(--ease-out)`, stays under 300 ms, and stops under `prefers-reduced-motion`.

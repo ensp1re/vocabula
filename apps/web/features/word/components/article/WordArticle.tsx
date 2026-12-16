@@ -12,14 +12,14 @@ export function WordArticle({ term }: { term: Term }) {
     <article className={s.article}>
       <WordHeader term={term} />
 
-      <section className={s.section} aria-labelledby="in-a-prompt">
-        <h2 id="in-a-prompt" className={s.heading}>In a prompt</h2>
-        <PromptPair term={term} />
-      </section>
-
       <section className={s.section} aria-labelledby="see-it">
         <h2 id="see-it" className={s.heading}>See the difference</h2>
         <Compare slug={term.slug} />
+      </section>
+
+      <section className={s.section} aria-labelledby="in-a-prompt">
+        <h2 id="in-a-prompt" className={s.heading}>In a prompt</h2>
+        <PromptPair term={term} />
       </section>
 
       <section className={s.section} aria-labelledby="what-changes">

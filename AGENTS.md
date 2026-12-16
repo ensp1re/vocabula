@@ -30,8 +30,9 @@ apps/web/                       the Next.js site (App Router)
     components/<name>/          Name.tsx + name.module.css
     hooks/  utils/  registry/   only when the feature needs them
   features/demos/words/<slug>/  demo.tsx (exports Before and After) + demo.module.css
+  features/demos/components/    DemoStage (the 4:3 box) and DemoCard (a word with its live demo)
   shared/                       code that two or more features use
-    components/ui/<name>/       small parts: button, tag, kbd, skeleton, copy-button
+    components/ui/<name>/       small parts: button, kbd, skeleton, copy-button
     components/layout/<name>/   site header, site footer, page container
     styles/                     tokens.css (colors, sizes) and base.css (reset, focus, scrollbar)
     config/site.ts              site name, URLs

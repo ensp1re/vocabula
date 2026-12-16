@@ -1,6 +1,6 @@
 .article {
   display: grid;
-  gap: 56px;
+  gap: 48px;
 }
 
 .section {
@@ -9,9 +9,8 @@
 }
 
 .heading {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: 27px;
+  line-height: 1.2;
 }
 
 .body {

@@ -10,9 +10,6 @@ export function SiteHeader() {
     <header className={s.header}>
       <div className={s.inner}>
         <Link href="/" className={s.brand}>
-          <span className={s.logo}>
-            <Icon name="book" size={16} />
-          </span>
           {site.name}
         </Link>
         <nav className={s.nav} aria-label="Main">

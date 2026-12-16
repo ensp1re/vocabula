@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, Newsreader } from 'next/font/google';
 import { site } from '@/shared/config/site';
 import { SiteHeader } from '@/shared/components/layout/site-header/SiteHeader';
 import { SiteFooter } from '@/shared/components/layout/site-footer/SiteFooter';
@@ -7,8 +7,11 @@ import { ThemeScript } from '@/features/theme/components/theme-script/ThemeScrip
 import '@/shared/styles/tokens.css';
 import '@/shared/styles/base.css';
 
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans' });
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
+// Atkinson Hyperlegible is drawn so similar letters (I l 1, O 0) never look alike, which helps readers
+// who are new to English. Newsreader sets the words themselves, like headwords in a dictionary.
+const serif = Newsreader({ subsets: ['latin'], variable: '--font-serif', axes: ['opsz'] });
+const sans = Atkinson_Hyperlegible_Next({ subsets: ['latin'], variable: '--font-sans' });
+const mono = Atkinson_Hyperlegible_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -20,14 +23,14 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0c0f' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f4ef' },
+    { media: '(prefers-color-scheme: dark)', color: '#121110' },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
