@@ -1,0 +1,72 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#20324a, #0d1623);
+  overflow: hidden;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 5s loop shared by both sides. The ledge is at x=140, reached at 30%. Jump press is at 40%. */
+.run {
+  animation: run 5s linear infinite;
+}
+@keyframes run {
+  0% { transform: translate(20px, 200px); opacity: 0; }
+  3% { transform: translate(32px, 200px); opacity: 1; }
+  85% { transform: translate(360px, 200px); opacity: 1; }
+  95%, 100% { transform: translate(360px, 200px); opacity: 0; }
+}
+
+/* Before: gravity starts at the ledge, the press at 40% is ignored. */
+.fall {
+  animation: fall 5s infinite;
+}
+@keyframes fall {
+  0%, 30% { transform: translateY(0); animation-timing-function: ease-in; }
+  52%, 100% { transform: translateY(150px); }
+}
+
+/* After: the character hangs in the grace window, then the press at 40% starts a jump. */
+.jump {
+  animation: jump 5s infinite;
+}
+@keyframes jump {
+  0%, 40% { transform: translateY(0); animation-timing-function: ease-out; }
+  52% { transform: translateY(-75px); animation-timing-function: ease-in; }
+  65%, 100% { transform: translateY(0); }
+}
+
+.key {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 8px;
+  border: 1px solid #ffffff80;
+  border-radius: 6px;
+  background: #000000a0;
+  color: #fff;
+  font: 500 10px/1.3 var(--font-sans);
+  opacity: 0;
+  animation: press 5s infinite;
+}
+@keyframes press {
+  0%, 39.9% { opacity: 0; }
+  40%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+.caption {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ffffffcc;
+  font: 500 10px/1 var(--font-sans);
+}

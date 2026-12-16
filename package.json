@@ -1,0 +1,15 @@
+{
+  "name": "word-for-it",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @word-for-it/web",
+    "build": "npm run build -w @word-for-it/web",
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "tsc --noEmit -p apps/web"
+  }
+}

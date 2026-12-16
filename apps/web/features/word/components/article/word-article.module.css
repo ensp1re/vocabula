@@ -1,0 +1,33 @@
+.article {
+  display: grid;
+  gap: 56px;
+}
+
+.section {
+  display: grid;
+  gap: 16px;
+}
+
+.heading {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.body {
+  max-width: 68ch;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color 0.15s;
+}
+.source:hover { color: var(--ink); }

@@ -1,0 +1,13 @@
+import type { Term } from '@word-for-it/vocabulary';
+import { Icon, type IconName } from '../icons/Icon';
+
+const icons: Record<Term['category'], IconName> = {
+  'Game feel': 'gamepad',
+  Interface: 'layout',
+  Responsiveness: 'zap',
+  Systems: 'network',
+};
+
+export function CategoryIcon({ category, size }: { category: Term['category']; size?: number }) {
+  return <Icon name={icons[category]} size={size} />;
+}

@@ -1,0 +1,32 @@
+.footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 32px var(--gutter);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.about { display: grid; gap: 4px; }
+.name { color: var(--ink); font-weight: 600; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.15s;
+}
+.links a:hover { color: var(--ink); }

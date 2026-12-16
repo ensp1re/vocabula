@@ -1,0 +1,94 @@
+.compare {
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.frame {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  min-width: 0;
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.frame[data-side='after'] .caption { color: var(--ink); }
+
+/* Demos rely on this box: position relative, 4:3, clipped. Do not change it. */
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface) radial-gradient(var(--dot) 1px, transparent 1px) 0 0 / 14px 14px;
+}
+.frame[data-side='after'] .stage { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+.stageSkeleton {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+/* Play each demo once instead of looping for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-iteration-count: 1 !important; }
+}
+
+.toolbar { display: flex; justify-content: flex-end; }
+
+.tabs {
+  display: none;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+}
+.tabs button {
+  flex: 1;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s var(--ease-out), color 0.15s, box-shadow 0.2s;
+}
+.tabs button[aria-selected='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px #0000001f, 0 0 0 1px var(--line);
+}
+
+@container (max-width: 600px) {
+  .tabs { display: flex; }
+  .frames { grid-template-columns: 1fr; }
+  .frame[data-shown='false'] { display: none; }
+  .caption { display: none; }
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-l);
+  color: var(--muted);
+}
+.none a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; }

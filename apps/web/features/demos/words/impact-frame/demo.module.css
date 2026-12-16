@@ -1,0 +1,57 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  background: #f1e9d8;
+  overflow: hidden;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 4s loop shared by both sides. Contact is at 40%. */
+.punch { animation: punch 4s infinite; }
+@keyframes punch {
+  0% { transform: translateX(0); animation-timing-function: ease-out; }
+  12% { transform: translateX(-14px); animation-timing-function: ease-in; }
+  40%, 52% { transform: translateX(19px); animation-timing-function: ease-in-out; }
+  75%, 100% { transform: translateX(0); }
+}
+
+.target { animation: knock 4s infinite; }
+@keyframes knock {
+  0%, 40% { transform: translateX(0); animation-timing-function: ease-out; }
+  56%, 75% { transform: translateX(24px); animation-timing-function: ease-in-out; }
+  90%, 100% { transform: translateX(0); }
+}
+
+/* Only After: 6% (0.24 s) of two frames, first inverted, then normal black-on-white. */
+.flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  animation: flash 4s infinite;
+}
+@keyframes flash {
+  0%, 39.9% { opacity: 0; }
+  40%, 46% { opacity: 1; }
+  46.1%, 100% { opacity: 0; }
+}
+.swap { animation: swap 4s infinite; }
+@keyframes swap {
+  0%, 42.9% { filter: none; }
+  43%, 100% { filter: invert(1); }
+}
+
+.caption {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #3d3a33;
+  font: 500 10px/1 var(--font-sans);
+}

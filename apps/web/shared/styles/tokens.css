@@ -1,0 +1,34 @@
+/* One set of colors for both themes. light-dark() picks the value from color-scheme,
+   which the theme switch sets on <html> (data-theme), or the system setting when unset. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #0b0c0f);
+  --bg-subtle: light-dark(#f5f6f8, #15171b);
+  --bg-hover: light-dark(#eef0f3, #1c1f24);
+  --surface: light-dark(#ffffff, #111317);
+  --ink: light-dark(#0f1115, #eceef2);
+  --ink-2: light-dark(#363b45, #c6cbd3);
+  --muted: light-dark(#5c6370, #9aa1ad);
+  --line: light-dark(#e5e7eb, #24272e);
+  --line-strong: light-dark(#d3d7dd, #343841);
+  --accent: light-dark(#1a66d6, #6aa8ff);
+  --accent-ink: light-dark(#ffffff, #07121f);
+  --accent-soft: light-dark(#e8f0fd, #142338);
+  --mark: light-dark(#d9e7fd, #1d3456);
+  --good: light-dark(#17844a, #3ccf7f);
+  --bad: light-dark(#cc2f36, #ff6b6b);
+  --dot: light-dark(#00000012, #ffffff10);
+  --shadow: light-dark(0 12px 32px -12px #0f111540, 0 16px 40px -12px #000000a0);
+
+  --radius-s: 6px;
+  --radius: 10px;
+  --radius-l: 14px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 56px;
+  --page-w: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+}
+
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }

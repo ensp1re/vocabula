@@ -1,0 +1,29 @@
+name: Suggest a word
+description: A word that changes what AI builds. No code needed.
+title: "Word: "
+labels: [new word]
+body:
+  - type: input
+    id: word
+    attributes:
+      label: Word
+      placeholder: Coyote time
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: What it means
+      description: One or two plain sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: A prompt that uses it
+      description: The same request without the word and with it, if you have one.
+  - type: input
+    id: source
+    attributes:
+      label: Where you saw it
+      description: A link to the post, article or docs page.

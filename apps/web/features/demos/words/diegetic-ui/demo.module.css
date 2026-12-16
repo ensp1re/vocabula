@@ -1,0 +1,74 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 50% 110%, #1d3b4f 0%, #0b1620 55%, #05090d 100%);
+  overflow: hidden;
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.walker {
+  animation: bob 0.9s ease-in-out infinite;
+  transform-box: fill-box;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-3px); }
+}
+
+/* Health drops from 5 to 3 segments, then refills. 6s loop shared by both sides. */
+.segment {
+  fill: #5ff2ff;
+  filter: drop-shadow(0 0 4px #5ff2ff);
+}
+.segment:nth-child(1) { animation: lose 6s steps(1, end) infinite; }
+.segment:nth-child(2) { animation: lose2 6s steps(1, end) infinite; }
+
+@keyframes lose { 0%, 33% { opacity: 1; } 34%, 100% { opacity: 0.12; } }
+@keyframes lose2 { 0%, 66% { opacity: 1; } 67%, 100% { opacity: 0.12; } }
+
+.hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 42%;
+  padding: 8px 10px;
+  border: 1px solid #ffffff40;
+  background: #00000080;
+  color: #fff;
+  font: 600 10px/1.2 ui-monospace, monospace;
+  letter-spacing: 0.08em;
+}
+.bar {
+  margin-top: 6px;
+  height: 8px;
+  background: #ffffff26;
+}
+.fill {
+  height: 100%;
+  background: #e5484d;
+  animation: drain 6s steps(1, end) infinite;
+}
+@keyframes drain { 0%, 33% { width: 100%; } 34%, 66% { width: 80%; } 67%, 100% { width: 60%; } }
+
+.ammo {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 10px;
+  border: 1px solid #ffffff40;
+  background: #00000080;
+  color: #fff;
+  font: 600 11px/1 ui-monospace, monospace;
+}
+
+.holo {
+  fill: #5ff2ff;
+  font: 700 9px ui-monospace, monospace;
+  opacity: 0.85;
+}

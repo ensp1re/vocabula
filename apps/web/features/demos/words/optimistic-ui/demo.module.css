@@ -1,0 +1,105 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.author { display: flex; align-items: center; gap: 8px; }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.name { font-size: 12px; font-weight: 600; line-height: 1.2; }
+.time { font-size: 10px; color: var(--muted); }
+.text { margin: 0; font-size: 12px; line-height: 1.4; }
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.reply { font-size: 11px; color: var(--muted); }
+
+.btnWrap { position: relative; }
+.like {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  min-width: 56px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-family: inherit;
+  transition: transform 0.12s;
+}
+.press { transform: scale(0.94); }
+.liked { color: var(--bad); border-color: var(--bad); }
+.liked svg { animation: pop 0.3s ease-out; }
+.count { font: 600 12px/1 var(--font-sans); }
+@keyframes pop { 40% { transform: scale(1.35); } }
+
+.spin {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--line);
+  border-top-color: var(--muted);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.cursor {
+  position: absolute;
+  left: 22px;
+  top: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(50px, 40px);
+  transition: transform 0.45s ease-out, opacity 0.2s;
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.cursor[data-in='true'] { opacity: 1; transform: translate(0, 0); }
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.show { opacity: 1; transform: translate(-50%, 0); }

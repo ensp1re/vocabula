@@ -1,0 +1,29 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.list li { border-bottom: 1px solid var(--line); }
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 -12px;
+  padding: 14px 12px;
+  border-radius: var(--radius);
+  transition: background-color 0.15s;
+}
+.link:hover { background: var(--bg-subtle); }
+
+.text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.term { font-weight: 600; }
+.meaning {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chevron { flex: none; color: var(--muted); }
