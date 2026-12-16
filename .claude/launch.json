@@ -4,9 +4,17 @@
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
-      "port": 3000,
-      "autoPort": true
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "-w",
+        "@word-for-it/web",
+        "--",
+        "-p",
+        "3005"
+      ],
+      "port": 3005,
+      "autoPort": false
     }
   ]
 }
