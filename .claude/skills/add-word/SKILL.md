@@ -13,7 +13,7 @@ A word is worth adding when using it in a prompt changes what an AI builds. Sear
 Create `packages/vocabulary/src/terms/<group>/<slug>.ts`.
 
 - `<group>` is a category slug from `src/categories/categories.ts`: `game-feel`, `interface`,
-  `responsiveness`, `systems`, `performance`, `testing`, `code-design` or `shipping`. If none fits, ask the maintainer before you add a group.
+  `visual-design`, `motion`, `responsiveness`, `systems`, `performance`, `testing`, `code-design` or `shipping`. If none fits, ask the maintainer before you add a group.
 - `<slug>` is kebab-case, for example `coyote-time`. It must equal the `slug` field.
 
 Copy the shape of `terms/game-feel/hitstop.ts`. The type is in `src/types/term.ts`.

@@ -1,0 +1,50 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.root[data-snap="true"] .body * { transition: none !important; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  transition: opacity 0.25s;
+}
+.body[data-fade="true"] { opacity: 0; }
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.svg { display: block; width: 100%; height: auto; }
+.move { transition: transform 70ms linear; }
+
+.caption {
+  height: 14px;
+  font: 600 11px/14px var(--font-sans);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.caption[data-show="true"] { opacity: 1; }
+.caption[data-tone="bad"] { color: var(--bad); }
+.caption[data-tone="good"] { color: var(--good); }
+
+.ground { fill: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
+.solid { fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+.edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.hero { fill: var(--accent); }
+.eye { fill: #fff; }
+.view { fill: color-mix(in srgb, var(--accent) 12%, transparent); }
+.label { fill: var(--muted); font: 500 10px var(--font-sans); }
+.tick { fill: var(--muted); opacity: 0.5; }
+.spike { fill: var(--bad); }

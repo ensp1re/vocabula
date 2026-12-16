@@ -1,0 +1,45 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.top { display: flex; align-items: center; gap: 8px; height: 22px; }
+.spin { flex: none; animation: spin 0.9s linear infinite; }
+.spin[data-paused='true'] { animation-play-state: paused; }
+.ring { stroke: var(--line); }
+.arc { stroke: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.msg { font-size: 12px; font-weight: 600; }
+.muted { color: var(--muted); }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.group { display: flex; flex-direction: column; gap: 4px; }
+.label { font-size: 10px; color: var(--muted); }
+.strip {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.fill { display: block; height: 100%; }
+.block { background: var(--bad); }
+.slices { background: repeating-linear-gradient(90deg, var(--accent) 0 4px, transparent 4px 7px); }
+.progress { background: var(--good); transition: width 0.15s linear; }

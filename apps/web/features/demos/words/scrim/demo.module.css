@@ -1,0 +1,70 @@
+/* The photo is painted with light colors in both site themes, so the scheme is fixed on the root. */
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.frame {
+  position: relative;
+  height: 144px;
+  overflow: hidden;
+  border-radius: 10px;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0 -24px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 35%, var(--surface)), color-mix(in srgb, var(--mark) 55%, var(--surface)) 75%);
+  transition: transform 0.06s linear;
+}
+.sun {
+  position: absolute;
+  left: 38%;
+  top: 38%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--surface) 20%, color-mix(in srgb, var(--mark) 60%, transparent) 55%, transparent 72%);
+}
+.cloud { position: absolute; height: 12px; border-radius: 999px; background: var(--surface); }
+.cloudA { left: 14%; top: 18px; width: 60px; }
+.cloudB { right: 14%; top: 36px; width: 46px; }
+
+.peak { position: absolute; bottom: 0; }
+.peakBack {
+  left: 4%;
+  width: 62%;
+  height: 76px;
+  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--accent) 40%, var(--surface)));
+  clip-path: polygon(0 100%, 42% 0, 100% 100%);
+}
+.peakFront {
+  right: 0;
+  width: 52%;
+  height: 56px;
+  background: color-mix(in srgb, var(--good) 60%, var(--ink));
+  clip-path: polygon(0 100%, 55% 0, 100% 100%);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color-mix(in srgb, var(--ink) 80%, transparent), transparent 70%);
+}
+
+.text { position: absolute; left: 12px; right: 12px; bottom: 10px; color: var(--surface); }
+.title { font-size: 15px; font-weight: 700; line-height: 20px; }
+.sub { font-size: 11px; line-height: 16px; }
+
+.note { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

@@ -1,0 +1,53 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.map { display: block; width: 100%; height: auto; }
+.cone {
+  fill: var(--accent);
+  fill-opacity: 0.14;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.cone[data-on='true'] { opacity: 1; }
+.cam { fill: var(--ink); }
+.dot {
+  fill: var(--muted);
+  stroke: var(--muted);
+  stroke-width: 1;
+  transition: fill 0.3s, fill-opacity 0.3s, stroke-opacity 0.3s;
+}
+.in { fill: var(--accent); stroke: var(--accent); }
+.dot[data-skipped='true'] { fill-opacity: 0; stroke-opacity: 0.35; }
+
+.foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.label { font-size: 11px; color: var(--muted); }
+.count { font: 600 13px var(--font-mono); font-variant-numeric: tabular-nums; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

@@ -1,0 +1,58 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tag { font-weight: 600; white-space: nowrap; transition: opacity 0.2s; }
+.hide { opacity: 0; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+
+.field { height: 110px; overflow: hidden; }
+.path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.update {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--muted);
+  transition: opacity 0.15s;
+}
+.latest { background: var(--muted); }
+.player {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.glide { transition: left 0.1s linear, top 0.1s linear; }
+
+.note { position: absolute; left: 8px; top: 6px; font-size: 10px; color: var(--muted); }

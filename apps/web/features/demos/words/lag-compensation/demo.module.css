@@ -1,0 +1,65 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.read {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 16px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tag { font-weight: 600; white-space: nowrap; transition: opacity 0.2s; }
+.hide { opacity: 0; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
+
+.lanes { overflow: hidden; }
+.lane { position: relative; height: 52px; }
+.server { border-top: 1px solid var(--line); }
+.label, .label2 { position: absolute; top: 5px; font-size: 10px; color: var(--muted); }
+.label { left: 8px; }
+.label2 { right: 8px; }
+.target {
+  position: absolute;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 4px;
+  background: var(--ink);
+  transition: left 0.1s linear;
+}
+.cross { position: absolute; left: 50%; top: 21px; margin-left: -11px; color: var(--muted); transition: color 0.1s, transform 0.15s; }
+.fire { color: var(--accent); transform: scale(1.3); }
+.shot { position: absolute; left: 50%; top: 18px; height: 28px; border-left: 2px solid var(--accent); transition: opacity 0.2s; }
+.ghost {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 1px dashed var(--good);
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+.back { position: absolute; left: calc(50% + 11px); top: 15px; transition: opacity 0.2s; }

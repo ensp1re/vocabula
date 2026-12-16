@@ -1,0 +1,44 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.stage { position: relative; }
+.btn {
+  display: block;
+  width: 150px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 13px var(--font-sans);
+}
+.smooth .btn { transition: transform 100ms ease-out, filter 100ms ease-out; }
+.smooth.pressed .btn { transform: scale(0.97); filter: brightness(0.88); }
+
+.cursor {
+  position: absolute;
+  left: 95px;
+  top: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(50px, 40px);
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.cursor[data-in='true'] { opacity: 1; transform: none; transition: transform 0.5s ease-out, opacity 0.2s; }
+.pressed .cursor { transform: scale(0.9); transition-duration: 0.1s; }
+
+.status { font-size: 11px; color: var(--muted); height: 14px; line-height: 14px; }
+.cap { font-size: 11px; font-weight: 600; height: 14px; line-height: 14px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

@@ -1,0 +1,65 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Before: the same gap on both sides of a label. After: a small gap to its own field, a bigger one between groups. */
+.form {
+  --label-gap: 10px;
+  --group-gap: 10px;
+  width: 100%;
+}
+.near { --label-gap: 4px; --group-gap: 16px; }
+
+.group + .group { margin-top: var(--group-gap); }
+.label {
+  margin-bottom: var(--label-gap);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 12px;
+}
+.label[data-asked='true'] {
+  width: fit-content;
+  border-radius: 2px;
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.form[data-show='true'] .label[data-asked='true'] {
+  background: var(--mark);
+  box-shadow: 0 0 0 2px var(--mark);
+}
+
+.field {
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 20px;
+  outline: 2px dashed transparent;
+  outline-offset: 1px;
+  transition: outline-color 0.25s;
+}
+.form[data-show='true'] .field[data-guess='bad'] { outline-color: var(--bad); }
+.form[data-show='true'] .field[data-guess='good'] { outline-color: var(--good); outline-style: solid; }
+
+.readout {
+  height: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.readout[data-show='true'] { opacity: 1; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }

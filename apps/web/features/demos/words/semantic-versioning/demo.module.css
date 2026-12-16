@@ -1,0 +1,80 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.head { display: flex; align-items: center; justify-content: space-between; height: 20px; }
+.name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+.version { display: flex; align-items: center; gap: 8px; }
+.num { min-width: 48px; text-align: right; font-family: var(--font-mono); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.kind {
+  min-width: 40px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.kind[data-show='true'] { opacity: 1; }
+.major { color: var(--accent); border-color: var(--accent); }
+.change {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 14px;
+  font-size: 10px;
+  color: var(--bad);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.change[data-show='true'] { opacity: 1; }
+.change code { font-family: var(--font-mono); }
+
+.apps { display: flex; gap: 8px; }
+.app {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  padding: 7px 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+.app[data-state='broken'] { border-color: var(--bad); }
+.app[data-state='safe'] { border-color: var(--good); }
+.appName { font-size: 11px; font-weight: 700; line-height: 14px; }
+.small { font-family: var(--font-mono); font-size: 10px; line-height: 13px; color: var(--muted); white-space: nowrap; }
+.status { display: flex; align-items: center; gap: 4px; height: 14px; margin-top: 2px; font-size: 10px; font-weight: 600; line-height: 14px; color: var(--muted); transition: color 0.2s; }
+.app[data-state='broken'] .status { color: var(--bad); }
+.app[data-state='safe'] .status { color: var(--good); }
+
+.label { height: 16px; font-size: 12px; font-weight: 600; line-height: 16px; }

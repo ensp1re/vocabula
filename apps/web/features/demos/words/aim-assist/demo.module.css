@@ -1,0 +1,68 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.root[data-snap="true"] .body * { transition: none !important; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  transition: opacity 0.25s;
+}
+.body[data-fade="true"] { opacity: 0; }
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.svg { display: block; width: 100%; height: auto; }
+.move { transition: transform 70ms linear; }
+
+.caption {
+  height: 14px;
+  font: 600 11px/14px var(--font-sans);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.caption[data-show="true"] { opacity: 1; }
+.caption[data-tone="bad"] { color: var(--bad); }
+.caption[data-tone="good"] { color: var(--good); }
+
+.ground { fill: color-mix(in srgb, var(--ink) 8%, var(--surface)); }
+.solid { fill: color-mix(in srgb, var(--ink) 16%, var(--surface)); }
+.edge { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.hero { fill: var(--accent); }
+.eye { fill: #fff; }
+.zone { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.6; }
+.target { fill: var(--surface); stroke: var(--ink); stroke-width: 2; transition: fill 0.15s; }
+.target[data-hit="true"] { fill: color-mix(in srgb, var(--good) 45%, var(--surface)); stroke: var(--good); }
+.center { fill: var(--ink); }
+.mark { fill: var(--ink); stroke: var(--surface); stroke-width: 1; opacity: 0; transition: opacity 0.1s; }
+.mark[data-on="true"] { opacity: 1; }
+.ring { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+
+.key {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 600 10px/1.2 var(--font-sans);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+.key[data-on="true"] { opacity: 1; }
