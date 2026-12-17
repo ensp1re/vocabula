@@ -1,4 +1,4 @@
-import type { Term } from '@word-for-it/vocabulary';
+import type { Term } from '@vocabula/vocabulary';
 import { Icon } from '@/shared/components/icons/Icon';
 import { WordHeader } from '../header/WordHeader';
 import { PromptPair } from '../prompt/PromptPair';

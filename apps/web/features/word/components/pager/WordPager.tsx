@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getNeighbors } from '@word-for-it/vocabulary';
+import { getNeighbors } from '@vocabula/vocabulary';
 import s from './word-pager.module.css';
 
 export function WordPager({ slug }: { slug: string }) {

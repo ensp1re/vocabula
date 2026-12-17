@@ -1,5 +1,5 @@
 {
-  "name": "@word-for-it/web",
+  "name": "@vocabula/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@word-for-it/vocabulary": "*",
+    "@vocabula/vocabulary": "*",
     "next": "^16.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

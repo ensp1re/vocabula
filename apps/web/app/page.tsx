@@ -1,4 +1,4 @@
-import { terms } from '@word-for-it/vocabulary';
+import { terms } from '@vocabula/vocabulary';
 import { site } from '@/shared/config/site';
 import { PageContainer } from '@/shared/components/layout/page-container/PageContainer';
 import { JsonLd } from '@/shared/components/json-ld/JsonLd';

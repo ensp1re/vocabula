@@ -1,4 +1,4 @@
-import { terms } from '@word-for-it/vocabulary';
+import { terms } from '@vocabula/vocabulary';
 import { site } from '@/shared/config/site';
 
 export const dynamic = 'force-static';

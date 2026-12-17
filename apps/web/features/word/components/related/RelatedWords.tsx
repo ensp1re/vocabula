@@ -1,4 +1,4 @@
-import { getRelated } from '@word-for-it/vocabulary';
+import { getRelated } from '@vocabula/vocabulary';
 import { DemoCard } from '@/features/demos/components/demo-card/DemoCard';
 import s from './related-words.module.css';
 

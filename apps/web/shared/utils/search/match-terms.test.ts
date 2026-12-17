@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { terms } from '@word-for-it/vocabulary';
+import { terms } from '@vocabula/vocabulary';
 import { matchTerms } from './match-terms.ts';
 
 test('empty query returns every word', () => {

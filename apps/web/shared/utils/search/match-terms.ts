@@ -1,4 +1,4 @@
-import type { Term } from '@word-for-it/vocabulary';
+import type { Term } from '@vocabula/vocabulary';
 
 export interface Match {
   term: Term;

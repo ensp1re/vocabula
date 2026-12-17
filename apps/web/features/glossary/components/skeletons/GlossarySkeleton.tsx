@@ -1,4 +1,4 @@
-import { terms } from '@word-for-it/vocabulary';
+import { terms } from '@vocabula/vocabulary';
 import { Skeleton } from '@/shared/components/ui/skeleton/Skeleton';
 import stage from '@/features/demos/components/demo-stage/demo-stage.module.css';
 import card from '@/features/demos/components/demo-card/demo-card.module.css';

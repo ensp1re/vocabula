@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import type { Term } from '@word-for-it/vocabulary';
+import type { Term } from '@vocabula/vocabulary';
 import { Highlight } from '@/shared/components/highlight/Highlight';
 import { CategoryIcon } from '@/shared/components/category-icon/CategoryIcon';
 import { DemoStage } from '../demo-stage/DemoStage';

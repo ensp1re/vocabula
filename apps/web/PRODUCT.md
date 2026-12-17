@@ -37,7 +37,7 @@ Contributors add a word as a data file plus an optional demo, through a pull req
 - Static site; no accounts, no backend.
 - Words have: term, category, plain definition, prompt without/with the word, what changes,
   optional public source link, optional live demo.
-- The name "Word for it" is temporary; a rebrand is planned. The repo is private for now.
+- The name is Vocabula, Latin for "words". The repo is private for now.
 - License: MIT.
 
 ## Brand Commitments

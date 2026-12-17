@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { categorySlug, type Term } from '@word-for-it/vocabulary';
+import { categorySlug, type Term } from '@vocabula/vocabulary';
 import { Icon } from '@/shared/components/icons/Icon';
 import s from './word-header.module.css';
 

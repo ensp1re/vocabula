@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { categories, terms } from '@word-for-it/vocabulary';
+import { categories, terms } from '@vocabula/vocabulary';
 import { CategoryIcon } from '@/shared/components/category-icon/CategoryIcon';
 import s from './word-sidebar.module.css';
 

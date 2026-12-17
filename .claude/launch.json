@@ -8,7 +8,7 @@
         "run",
         "dev",
         "-w",
-        "@word-for-it/web",
+        "@vocabula/web",
         "--",
         "-p",
         "3005"

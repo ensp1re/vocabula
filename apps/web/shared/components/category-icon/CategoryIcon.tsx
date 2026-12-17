@@ -1,4 +1,4 @@
-import type { Term } from '@word-for-it/vocabulary';
+import type { Term } from '@vocabula/vocabulary';
 import { Icon, type IconName } from '../icons/Icon';
 
 const icons: Record<Term['category'], IconName> = {

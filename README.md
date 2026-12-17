@@ -1,13 +1,13 @@
 <div align="center">
 
-# Word for it
+# Vocabula
 
 **Words that change what AI builds.**
 
 Each word has a plain meaning, the same prompt without and with the word,
 and a live demo of both results side by side.
 
-[Add a word](CONTRIBUTING.md) · [Suggest a word](https://github.com/ensp1re/word-for-it/issues/new?template=suggest-a-word.yml) · [MIT license](LICENSE)
+[Add a word](CONTRIBUTING.md) · [Suggest a word](https://github.com/ensp1re/vocabula/issues/new?template=suggest-a-word.yml) · [MIT license](LICENSE)
 
 <br>
 
@@ -48,7 +48,7 @@ Open http://localhost:3000.
 ## Add a word
 
 You do not need to write code to suggest a word.
-[Open an issue](https://github.com/ensp1re/word-for-it/issues/new?template=suggest-a-word.yml)
+[Open an issue](https://github.com/ensp1re/vocabula/issues/new?template=suggest-a-word.yml)
 with the word, what it means, and where you saw it.
 
 To add the word yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
@@ -62,7 +62,7 @@ To add the word yourself, read [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 The words are typed data with no React in them:
 
 ```ts
-import { terms, getTerm } from '@word-for-it/vocabulary';
+import { terms, getTerm } from '@vocabula/vocabulary';
 
 getTerm('hitstop')?.prompt.after;
 ```

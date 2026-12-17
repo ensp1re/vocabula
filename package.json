@@ -1,5 +1,5 @@
 {
-  "name": "word-for-it",
+  "name": "vocabula",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -7,9 +7,9 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @word-for-it/web",
-    "build": "npm run build -w @word-for-it/web",
+    "dev": "npm run dev -w @vocabula/web",
+    "build": "npm run build -w @vocabula/web",
     "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck -w @word-for-it/web"
+    "typecheck": "npm run typecheck -w @vocabula/web"
   }
 }

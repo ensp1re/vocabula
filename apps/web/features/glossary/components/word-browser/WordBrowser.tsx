@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { categories, terms as allTerms, type Term } from '@word-for-it/vocabulary';
+import { categories, terms as allTerms, type Term } from '@vocabula/vocabulary';
 import { matchTerms } from '@/shared/utils/search/match-terms';
 import { Icon } from '@/shared/components/icons/Icon';
 import { CategoryIcon } from '@/shared/components/category-icon/CategoryIcon';

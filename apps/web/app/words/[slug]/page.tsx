@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getTerm, terms } from '@word-for-it/vocabulary';
+import { getTerm, terms } from '@vocabula/vocabulary';
 import { site } from '@/shared/config/site';
 import { JsonLd } from '@/shared/components/json-ld/JsonLd';
 import { WordArticle } from '@/features/word/components/article/WordArticle';

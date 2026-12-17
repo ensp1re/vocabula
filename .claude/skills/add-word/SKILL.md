@@ -1,6 +1,6 @@
 ---
 name: add-word
-description: Add a new word to the Word for it vocabulary, with its data entry and a live before/after demo. Use when someone asks to add, suggest, or contribute a word or term to this repo.
+description: Add a new word to Vocabula, with its data entry and a live before/after demo. Use when someone asks to add, suggest, or contribute a word or term to this repo.
 ---
 
 # Add a word
