@@ -11,8 +11,8 @@ export function OgCard({ title, text, label }: { title: string; text: string; la
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: 72,
-        background: '#f6f4ef',
-        color: '#1b1a17',
+        background: '#ffffff',
+        color: '#16171a',
         fontFamily: 'sans-serif',
       }}
     >
@@ -24,7 +24,7 @@ export function OgCard({ title, text, label }: { title: string; text: string; la
         <div style={{ fontSize: 88, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{title}</div>
         <div style={{ fontSize: 34, lineHeight: 1.4, color: '#363b45', maxWidth: 1000 }}>{text}</div>
       </div>
-      <div style={{ display: 'flex', height: 8, width: 160, borderRadius: 4, background: '#b5361c' }} />
+      <div style={{ display: 'flex', height: 8, width: 160, borderRadius: 4, background: '#5862cc' }} />
     </div>
   );
 }
