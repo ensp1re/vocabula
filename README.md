@@ -11,10 +11,7 @@ and a live demo of both results side by side.
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/word-page-dark.png">
-  <img alt="The Diegetic UI page: the meaning, then two live demos side by side, without the word (a health bar on top of the screen) and with it (a health light on the suit)" src=".github/assets/word-page-light.png" width="860">
-</picture>
+<img alt="The Visual hierarchy page: the meaning, then two live demos side by side. Without the word, every line of the order summary looks the same. With it, the total and the Pay now button stand out." src=".github/assets/word-page.png" width="860">
 
 </div>
 
