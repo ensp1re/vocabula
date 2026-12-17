@@ -1,0 +1,33 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.svg { width: 240px; max-width: 100%; height: auto; overflow: visible; }
+
+.band {
+  fill: var(--mark);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.band[data-show='true'] { opacity: 1; }
+
+.guide { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.glyphs { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.dot { fill: var(--ink); stroke: none; }
+
+.legend { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; line-height: 14px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--mark); }
+
+.readout { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }
