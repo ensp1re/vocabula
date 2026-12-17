@@ -1,0 +1,57 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Only the space changes between Before and After. Sizes stay the same. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--accent) 35%, transparent) 0 1px, transparent 1px 6px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card[data-show='true']::before { opacity: 1; }
+
+/* Each item covers the stripes behind it, so only the empty space shows them. */
+.name, .price, .btn { position: relative; background: var(--surface); }
+.name { font-size: 16px; font-weight: 700; line-height: 20px; }
+.price { margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 15px; }
+.btn {
+  margin-top: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.roomy { padding: 28px; }
+.roomy .price { margin-top: 8px; }
+.roomy .btn { margin-top: 20px; }
+
+.readout { height: 14px; font-size: 11px; font-weight: 600; line-height: 14px; }
+.bad { color: var(--bad); }
+.good { color: var(--good); }

@@ -34,6 +34,7 @@ import commandPalette from './interface/command-palette.ts';
 import diegeticUi from './interface/diegetic-ui.ts';
 import emptyState from './interface/empty-state.ts';
 import fittsLaw from './interface/fitts-law.ts';
+import focusState from './interface/focus-state.ts';
 import focusTrap from './interface/focus-trap.ts';
 import forgivingFormat from './interface/forgiving-format.ts';
 import hicksLaw from './interface/hicks-law.ts';
@@ -46,11 +47,13 @@ import sensibleDefaults from './interface/sensible-defaults.ts';
 import thumbZone from './interface/thumb-zone.ts';
 import touchTarget from './interface/touch-target.ts';
 import undoOverConfirm from './interface/undo-over-confirm.ts';
+import duration from './motion/duration.ts';
 import easingCurve from './motion/easing-curve.ts';
 import exitAnimation from './motion/exit-animation.ts';
 import hoverIntent from './motion/hover-intent.ts';
 import interruptibleAnimation from './motion/interruptible-animation.ts';
 import layoutAnimation from './motion/layout-animation.ts';
+import originAwareAnimation from './motion/origin-aware-animation.ts';
 import pressFeedback from './motion/press-feedback.ts';
 import reducedMotion from './motion/reduced-motion.ts';
 import scrollLinkedAnimation from './motion/scroll-linked-animation.ts';
@@ -127,21 +130,30 @@ import recordAndReplay from './testing/record-and-replay.ts';
 import tautologicalTest from './testing/tautological-test.ts';
 import testOracle from './testing/test-oracle.ts';
 import visualRegressionTesting from './testing/visual-regression-testing.ts';
+import alignment from './visual-design/alignment.ts';
 import bentoGrid from './visual-design/bento-grid.ts';
 import concentricRadii from './visual-design/concentric-radii.ts';
 import contrastRatio from './visual-design/contrast-ratio.ts';
 import darkModeElevation from './visual-design/dark-mode-elevation.ts';
+import kerning from './visual-design/kerning.ts';
 import layeredShadows from './visual-design/layered-shadows.ts';
+import layoutGrid from './visual-design/layout-grid.ts';
+import leading from './visual-design/leading.ts';
 import lineLength from './visual-design/line-length.ts';
+import negativeSpace from './visual-design/negative-space.ts';
 import opticalAlignment from './visual-design/optical-alignment.ts';
+import opticalCenter from './visual-design/optical-center.ts';
 import proximity from './visual-design/proximity.ts';
 import scrim from './visual-design/scrim.ts';
 import semanticColorTokens from './visual-design/semantic-color-tokens.ts';
 import spacingScale from './visual-design/spacing-scale.ts';
 import tabularNumbers from './visual-design/tabular-numbers.ts';
 import textWrapBalance from './visual-design/text-wrap-balance.ts';
+import tracking from './visual-design/tracking.ts';
 import typeScale from './visual-design/type-scale.ts';
 import visualHierarchy from './visual-design/visual-hierarchy.ts';
+import visualWeight from './visual-design/visual-weight.ts';
+import xHeight from './visual-design/x-height.ts';
 
 // Every word, in no order. Add a new word here after creating its file.
 export const allTerms: Term[] = [
@@ -180,6 +192,7 @@ export const allTerms: Term[] = [
   diegeticUi,
   emptyState,
   fittsLaw,
+  focusState,
   focusTrap,
   forgivingFormat,
   hicksLaw,
@@ -192,11 +205,13 @@ export const allTerms: Term[] = [
   thumbZone,
   touchTarget,
   undoOverConfirm,
+  duration,
   easingCurve,
   exitAnimation,
   hoverIntent,
   interruptibleAnimation,
   layoutAnimation,
+  originAwareAnimation,
   pressFeedback,
   reducedMotion,
   scrollLinkedAnimation,
@@ -273,19 +288,28 @@ export const allTerms: Term[] = [
   tautologicalTest,
   testOracle,
   visualRegressionTesting,
+  alignment,
   bentoGrid,
   concentricRadii,
   contrastRatio,
   darkModeElevation,
+  kerning,
   layeredShadows,
+  layoutGrid,
+  leading,
   lineLength,
+  negativeSpace,
   opticalAlignment,
+  opticalCenter,
   proximity,
   scrim,
   semanticColorTokens,
   spacingScale,
   tabularNumbers,
   textWrapBalance,
+  tracking,
   typeScale,
   visualHierarchy,
+  visualWeight,
+  xHeight,
 ];

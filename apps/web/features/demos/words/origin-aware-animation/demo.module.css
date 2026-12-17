@@ -1,0 +1,90 @@
+.root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.frame {
+  position: relative;
+  flex: none;
+  width: 100%;
+  max-width: 280px;
+  height: 140px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.bar b { width: 56px; height: 8px; border-radius: 4px; background: var(--line-strong); }
+
+.btn {
+  height: 22px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 20px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  transition: transform 0.12s;
+}
+.press { transform: scale(0.94); }
+
+.page { display: flex; flex-direction: column; gap: 8px; padding: 14px 12px 0; }
+.page i { display: block; height: 6px; border-radius: 3px; background: var(--line); }
+.page i:nth-child(1) { width: 40%; }
+.page i:nth-child(3) { width: 55%; }
+
+/* Slower and from a smaller scale than real use (0.9, 180 ms), so the eye can see where it grows from. */
+.menu {
+  position: absolute;
+  top: 38px;
+  right: 10px;
+  width: 110px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform 500ms ease, opacity 200ms;
+}
+.aware .menu { transform-origin: top right; }
+.open .menu { opacity: 1; transform: none; }
+.menu span { height: 20px; padding: 0 6px; font-size: 11px; line-height: 20px; border-radius: 4px; white-space: nowrap; }
+.menu span:first-child { background: var(--bg); }
+
+.cursor {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-60px, 60px);
+  filter: drop-shadow(0 1px 1px #0004);
+}
+.cursor[data-in='true'] { opacity: 1; transform: none; transition: transform 0.6s ease-out, opacity 0.2s; }
+
+.cap { font-size: 11px; font-weight: 600; text-align: center; height: 14px; line-height: 14px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }

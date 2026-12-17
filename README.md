@@ -25,7 +25,7 @@ want. This site collects words like that, so you can learn them and use them in 
 
 | | |
 |---|---|
-| **143 words** | In 10 groups: game feel, interface, visual design, motion, responsiveness, systems, performance, testing, code design, shipping. |
+| **155 words** | In 10 groups: game feel, interface, visual design, motion, responsiveness, systems, performance, testing, code design, shipping. |
 | **A live demo for each** | Without the word on the left, with the word on the right. |
 | **Prompts you can copy** | The vague prompt and the better one, with the word marked. |
 | **Search** | Press <kbd>⌘</kbd> <kbd>K</kbd> (<kbd>Ctrl</kbd> <kbd>K</kbd> on Windows) or <kbd>/</kbd> on any page. |
