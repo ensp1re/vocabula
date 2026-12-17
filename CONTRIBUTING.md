@@ -96,6 +96,17 @@ Then run `npm run dev` and open `http://localhost:3000/words/<slug>`. Look at th
 Fill in the template. Add a short screen recording or screenshot of the demo if you can.
 A maintainer reads the meaning, tries the prompt, and watches the demo before the merge.
 
+What happens next:
+
+- The `check` job runs `npm test`, `npm run typecheck` and `npm run build`. On your first
+  pull request here, a maintainer starts the job for you.
+- The pull request needs one approval from the maintainer, and every review comment must be
+  resolved.
+- The merge squashes or rebases your commits, so `main` keeps a straight history.
+
+Please follow the [code of conduct](CODE_OF_CONDUCT.md). To report a security problem, read
+[SECURITY.md](SECURITY.md).
+
 ## Other changes
 
 For changes to the site itself, read [AGENTS.md](AGENTS.md) first. It explains the folders
