@@ -1,4 +1,4 @@
-import type { Term } from '@word-for-it/vocabulary';
+import type { Term } from '@vocabula/vocabulary';
 import { CopyButton } from '@/shared/components/ui/copy-button/CopyButton';
 import { markTerm } from '../../utils/mark-term';
 import s from './prompt-pair.module.css';

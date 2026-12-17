@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { getTerm, terms } from '@word-for-it/vocabulary';
+import { getTerm, terms } from '@vocabula/vocabulary';
 import { OgCard } from '@/shared/components/og-card/OgCard';
 
 export const alt = 'A word that changes what AI builds';

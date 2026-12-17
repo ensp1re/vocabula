@@ -1,4 +1,4 @@
-# Word for it
+# Vocabula
 
 A list of words that change what AI builds. Each word has a plain meaning, a prompt without
 and with the word, and a live before/after demo.
@@ -47,7 +47,7 @@ apps/web/                       the Next.js site (App Router)
 - **Folders.** One component per folder, with its CSS module next to it. Put code in the
   feature that uses it. Move it to `shared/` only when a second feature needs it. No flat
   folders with many unrelated files.
-- **Imports.** Use `@/` for paths inside `apps/web` and `@word-for-it/vocabulary` for the words.
+- **Imports.** Use `@/` for paths inside `apps/web` and `@vocabula/vocabulary` for the words.
 - **Styles.** Plain CSS modules and the tokens in `shared/styles/tokens.css`. No new colors
   outside the tokens. Every color must work in light and dark (`light-dark()`).
 - **No layout shift.** The page must not move when the scrollbar shows or hides, a dialog

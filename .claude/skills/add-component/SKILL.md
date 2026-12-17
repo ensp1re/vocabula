@@ -1,6 +1,6 @@
 ---
 name: add-component
-description: Add or change a UI component in the Word for it web app (apps/web), in the right folder, with tokens, a matching skeleton, and checks for layout shift and mobile. Use when building a new component, page section, or route, or when moving or restyling one.
+description: Add or change a UI component in the Vocabula web app (apps/web), in the right folder, with tokens, a matching skeleton, and checks for layout shift and mobile. Use when building a new component, page section, or route, or when moving or restyling one.
 ---
 
 # Add a component
@@ -26,7 +26,7 @@ plain functions go in `utils/<name>.ts` with a `<name>.test.ts` next to them.
 ## 3. Write it
 
 - Server component by default. Add `'use client'` only for state, effects, or browser APIs.
-- Import with `@/...`. Words come from `@word-for-it/vocabulary`.
+- Import with `@/...`. Words come from `@vocabula/vocabulary`.
 - Style with a CSS module and the tokens in `shared/styles/tokens.css` (`--bg`, `--surface`,
   `--ink`, `--ink-2`, `--muted`, `--line`, `--brand`, `--radius`, `--gutter`, and the rest).
   `--brand` is the site's own color. `--accent` is the app blue that demos simulate.

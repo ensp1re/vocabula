@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { terms } from '@word-for-it/vocabulary';
+import { terms } from '@vocabula/vocabulary';
 import { matchTerms } from '@/shared/utils/search/match-terms';
 import { Highlight } from '@/shared/components/highlight/Highlight';
 import { Icon } from '@/shared/components/icons/Icon';

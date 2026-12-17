@@ -3,7 +3,7 @@
 Thank you for helping. This page tells you how to add a word with a pull request.
 
 If you only want to suggest a word, you do not need any of this.
-[Open an issue](https://github.com/ensp1re/word-for-it/issues/new?template=suggest-a-word.yml)
+[Open an issue](https://github.com/ensp1re/vocabula/issues/new?template=suggest-a-word.yml)
 and a maintainer will add it.
 
 ## Is the word a good fit?
@@ -20,8 +20,8 @@ Add a word when all of these are true:
 You need [Node.js](https://nodejs.org) 26 or newer.
 
 ```bash
-git clone https://github.com/ensp1re/word-for-it.git
-cd word-for-it
+git clone https://github.com/ensp1re/vocabula.git
+cd vocabula
 npm install
 npm test
 ```
