@@ -7,3 +7,5 @@ next-env.d.ts
 
 # Design tool state
 apps/web/.impeccable/
+.vercel
+.env*

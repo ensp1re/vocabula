@@ -1,0 +1,24 @@
+name: Report a problem
+description: A page, a demo or a meaning that looks broken or wrong.
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The link to the page.
+      placeholder: https://vocabula-vibe.vercel.app/words/hitstop
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: What you see, and what you expected to see.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone 15, dark theme
